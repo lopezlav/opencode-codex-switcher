@@ -1,0 +1,42 @@
+{
+  "name": "opencode-codex-switcher",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Use multiple OpenAI Codex accounts as separate OpenCode providers with isolated auth, models, and limits per profile.",
+  "license": "MIT",
+  "keywords": ["opencode", "opencode-plugin", "plugin", "openai", "codex", "oauth", "auth"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chope/opencode-codex-switcher"
+  },
+  "main": "./dist/server.js",
+  "types": "./dist/server.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/server.d.ts",
+      "import": "./dist/server.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "import": "./dist/server.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "opencode": ">=1.14.33"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@opencode-ai/plugin": "^1.4.14",
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.3"
+  }
+}
