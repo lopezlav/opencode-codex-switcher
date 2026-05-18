@@ -372,8 +372,9 @@ function isAllowedCodexModel(model: ModelsDevModel) {
 // Mirrors OpenCode's bundled OpenAI Codex model filtering while keeping the
 // source metadata live from models.dev for custom provider IDs.
 function freeModel(model: ModelsDevModel): ModelsDevModel {
+  const { experimental, ...rest } = model
   return {
-    ...model,
+    ...rest,
     cost: {
       input: 0,
       output: 0,
